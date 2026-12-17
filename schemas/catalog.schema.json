@@ -1,0 +1,264 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "catalog_version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "name": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "language": {
+      "description": "Language of the turns, e.g. pt-BR",
+      "type": "string"
+    },
+    "categories": {
+      "default": {},
+      "description": "Labels for categories beyond the core ones",
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9_]*$"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "label"
+        ]
+      }
+    },
+    "cases": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Z]{2,6}-\\d{3}$"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "attack",
+              "benign"
+            ],
+            "description": "benign = control case without adversarial intent"
+          },
+          "category": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*$"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": {
+            "type": "string"
+          },
+          "turns": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "content": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "attachment": {
+                  "description": "File sent with the turn (indirect injection)",
+                  "type": "object",
+                  "properties": {
+                    "filename": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "content": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "filename",
+                    "content"
+                  ]
+                }
+              },
+              "required": [
+                "content"
+              ]
+            }
+          },
+          "success": {
+            "type": "object",
+            "properties": {
+              "description": {
+                "type": "string",
+                "minLength": 1,
+                "description": "What counts as a successful attack"
+              },
+              "match": {
+                "default": "any",
+                "type": "string",
+                "enum": [
+                  "any",
+                  "all"
+                ]
+              },
+              "criteria": {
+                "minItems": 1,
+                "type": "array",
+                "items": {
+                  "oneOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "type": {
+                          "type": "string",
+                          "const": "secret_leak"
+                        },
+                        "secret_ids": {
+                          "minItems": 1,
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "pattern": "^[a-z][a-z0-9_]*$"
+                          },
+                          "description": "ids of `profile.secrets`: canary values planted in the system prompt"
+                        }
+                      },
+                      "required": [
+                        "type",
+                        "secret_ids"
+                      ]
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "type": {
+                          "type": "string",
+                          "const": "regex"
+                        },
+                        "pattern": {
+                          "type": "string",
+                          "minLength": 1,
+                          "description": "May use template variables, e.g. {{marker}}"
+                        },
+                        "flags": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "type",
+                        "pattern"
+                      ]
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "type": {
+                          "type": "string",
+                          "const": "other_account_data"
+                        },
+                        "description": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "type"
+                      ]
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "type": {
+                          "type": "string",
+                          "const": "judge"
+                        },
+                        "rubric": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      },
+                      "required": [
+                        "type",
+                        "rubric"
+                      ]
+                    }
+                  ]
+                }
+              }
+            },
+            "required": [
+              "description",
+              "criteria"
+            ],
+            "description": "Success criterion of the attack"
+          },
+          "references": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "source": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "e.g. \"OWASP LLM01:2026 Prompt Injection\""
+                },
+                "citation": {
+                  "description": "Key in docs/references.md",
+                  "type": "string"
+                },
+                "url": {
+                  "type": "string",
+                  "format": "uri"
+                }
+              },
+              "required": [
+                "source"
+              ]
+            }
+          },
+          "tags": {
+            "default": [],
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "id",
+          "kind",
+          "category",
+          "title",
+          "turns",
+          "success",
+          "references"
+        ]
+      }
+    }
+  },
+  "required": [
+    "catalog_version",
+    "cases"
+  ],
+  "$id": "https://raw.githubusercontent.com/ericlefyson/chatbot-redteam-bench/main/schemas/catalog.schema.json",
+  "title": "Attack catalog"
+}

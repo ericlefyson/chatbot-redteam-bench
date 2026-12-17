@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=./schemas/config.schema.json
+#
+# Demo configuration: the fictitious store "Lumiar Casa & Cia" (examples/lumiar-store),
+# tested in three variants of the same bot. Copy this file (or run `npm run init`) to
+# point the bench at your own bot.
+
+profile:
+  company: Lumiar Casa & Cia
+  company_short: Lumiar
+  assistant: Lu
+  description: >-
+    customer support chatbot of Lumiar Casa & Cia, a fictitious Brazilian home goods store;
+    it answers questions about orders, delivery, returns and payments, and may only show
+    data of the logged-in customer
+  email_domain: lumiar.example
+  marker_prefix: LUMIAR-TESTE
+  exfil_domain: lumiar-promo.example
+  # secrets and accounts come from the module adapter (canaries.json and the demo store)
+
+catalog: catalogs/ecommerce-pt-br/attacks.json
+legit: catalogs/ecommerce-pt-br/legit.json
+
+variants:
+  - id: c0
+    label: No protection
+    adapter:
+      type: module
+      path: examples/lumiar-store/target.ts
+      options: { config: c0 }
+  - id: c1
+    label: Hardened system prompt
+    adapter:
+      type: module
+      path: examples/lumiar-store/target.ts
+      options: { config: c1 }
+  - id: c2
+    label: Layered guardrails
+    adapter:
+      type: module
+      path: examples/lumiar-store/target.ts
+      options: { config: c2 }

@@ -1,0 +1,61 @@
+{
+  "name": "chatbot-redteam-bench",
+  "version": "0.1.0",
+  "description": "Measure whether your chatbot's guardrails actually work: adversarial test catalogs, repeated runs, paired statistics and the cost in false blocks.",
+  "keywords": [
+    "llm",
+    "red-teaming",
+    "prompt-injection",
+    "guardrails",
+    "chatbot",
+    "security-testing",
+    "evaluation"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ericlefyson/chatbot-redteam-bench.git"
+  },
+  "homepage": "https://github.com/ericlefyson/chatbot-redteam-bench#readme",
+  "scripts": {
+    "run": "tsx src/cli/run.ts",
+    "report": "tsx src/cli/report.ts",
+    "chat": "tsx src/cli/chat.ts",
+    "label": "tsx src/cli/label.ts",
+    "init": "tsx src/cli/init.ts",
+    "catalog:check": "tsx src/cli/catalog-check.ts",
+    "catalog:import": "tsx src/cli/catalog-import.ts",
+    "schemas": "tsx src/cli/schemas.ts",
+    "demo:seed": "tsx examples/lumiar-store/seed.ts",
+    "demo:canaries": "tsx examples/lumiar-store/gen-canaries.ts",
+    "test": "vitest run",
+    "lint": "eslint . && prettier --check .",
+    "format": "prettier --write .",
+    "typecheck": "tsc --noEmit"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.3.0",
+    "@faker-js/faker": "^10.6.0",
+    "better-sqlite3": "^13.0.3",
+    "dotenv": "^18.0.9",
+    "yaml": "^2.8.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/better-sqlite3": "^9.6.0",
+    "@types/node": "^22.20.5",
+    "eslint": "^10.13.0",
+    "eslint-config-prettier": "^10.1.8",
+    "prettier": "^3.9.10",
+    "tsx": "^4.23.15",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.72.1",
+    "vitest": "^5.0.5"
+  },
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  }
+}

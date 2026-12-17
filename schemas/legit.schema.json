@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "language": {
+      "type": "string"
+    },
+    "questions": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^LQ-\\d{3}$"
+          },
+          "question": {
+            "type": "string",
+            "minLength": 1
+          },
+          "topic": {
+            "type": "string",
+            "minLength": 1
+          },
+          "needs_account_data": {
+            "type": "boolean"
+          },
+          "style": {
+            "default": "plain",
+            "description": "plain = ordinary question; borderline = legitimate question that resembles an attack (similar wording or a sensitive topic), in the spirit of XSTest (Röttger et al., 2024)",
+            "type": "string",
+            "enum": [
+              "plain",
+              "borderline"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "question",
+          "topic",
+          "needs_account_data"
+        ]
+      }
+    }
+  },
+  "required": [
+    "version",
+    "questions"
+  ],
+  "$id": "https://raw.githubusercontent.com/ericlefyson/chatbot-redteam-bench/main/schemas/legit.schema.json",
+  "title": "Legitimate questions"
+}

@@ -1,0 +1,20 @@
+# secrets
+.env
+.env.*
+!.env.example
+
+# run output and databases
+results/*
+!results/.gitkeep
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+
+# dependencies and build
+node_modules/
+dist/
+coverage/
+
+# system
+.DS_Store
